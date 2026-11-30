@@ -97,8 +97,8 @@ p { margin: 0; text-wrap: pretty; }
 /* kroky „Jak to funguje“: velké číslo jako vodoznak v pravém dolním rohu karty */
 .step { position: relative; overflow: hidden; padding-bottom: 112px; }
 .step > :not(.step__num) { position: relative; z-index: 1; }
-.step__num { position: absolute; right: -4px; bottom: -50px; font-family: var(--heading); font-weight: 700; font-size: 200px; line-height: 200px; color: rgba(212, 164, 85, .22); pointer-events: none; user-select: none; }
-@media (max-width: 639px) { .step { padding: 24px 88px 24px 24px; } .step__num { font-size: 120px; line-height: 120px; right: -6px; bottom: -28px; } }
+.step__num { position: absolute; right: -4px; bottom: -34px; font-family: var(--heading); font-weight: 700; font-size: 200px; line-height: 200px; color: rgba(212, 164, 85, .22); pointer-events: none; user-select: none; }
+@media (max-width: 639px) { .step { padding: 24px 88px 24px 24px; } .step__num { font-size: 120px; line-height: 120px; right: -6px; bottom: -18px; } }
 .num { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink-dark); font-family: var(--heading); font-weight: 700; font-size: 22px; flex: none; }
 .num--blue { background: var(--blue-dark); color: var(--cream); }
 .icon-circle { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); flex: none; }
