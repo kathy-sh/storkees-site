@@ -433,14 +433,19 @@ main { position: relative; overflow-x: clip; padding-bottom: clamp(48px, 8vw, 96
 main::before {
   content: ""; position: absolute; left: 0; top: calc(-1 * var(--header-h));
   width: clamp(280px, 46vw, 720px); aspect-ratio: 852 / 560;
-  background: url("../img/vlna_nahore.webp") left top / 100% 100% no-repeat; pointer-events: none;
+  background: url("../img/vlna_nahore.svg") left top / 100% 100% no-repeat; pointer-events: none;
 }
 main > * { position: relative; z-index: 1; }
 .site-footer { position: relative; }
 .site-footer::before {
   content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px);
-  height: clamp(96px, 15vw, 220px);
-  background: url("../img/vlna_dole.webp") center bottom / 100% 100% no-repeat; pointer-events: none;
+  /* spodek pozadí aplikace, zvětšený přes celou šířku bez zkreslení (jako cover v aplikaci) */
+  height: min(calc(100vw * 746 / 852), 600px);
+  background: url("../img/vlna_dole.svg") center bottom / 100% auto no-repeat; pointer-events: none;
+  /* kde se kopce do pásu nevejdou celé (široký displej), horní okraj se rozplyne do pozadí */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+}
+@media (max-width: 639px) { .site-footer::before { -webkit-mask-image: none; mask-image: none; }
 }
 
 /* skok na sekci z menu: nadpis těsně pod hlavičkou, ne o celou mezeru sekce níž */
@@ -495,10 +500,11 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
 .section--cream button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px var(--blue); }
 
 /* ---------- mobil: kratší texty a krátký ceník (podle Figmy, mobil 390) ---------- */
-.only-m, .plan__short { display: none; }
+.plan__short { display: none; }
+.only-m { display: none !important; }
 @media (max-width: 639px) {
   .no-m { display: none !important; }
-  .only-m { display: inline; }
+  .only-m { display: inline !important; }
   #cenik .plans .plan, #cenik .plans .plan--big { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 16px 20px; }
   #cenik .plans .plan > div:not(.plan__head) { display: contents; }
   #cenik .plans .plan .plan__head { grid-column: 1; grid-row: 1; }
@@ -507,4 +513,35 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
   #cenik .plans .plan .price { grid-column: 2; grid-row: 1 / span 2; font-size: 22px; }
   #cenik .plans .plan .plan__short { display: block; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 13px; line-height: 1.4; }
   #cenik .plans { gap: 16px; }
+}
+
+/* ---------- pro rodiče: čtyři karty a pruh se slovem autorky (Figma web_01_domu > pro_rodice) ---------- */
+.parents2 { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.parents2 h2 { text-align: center; }
+.parent-tiles { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.parent-tiles li { background: var(--cream); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 32px 20px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.parent-tiles img { width: 72px; height: 72px; }
+.parent-tiles strong { font-family: var(--heading); font-size: 20px; line-height: 1.25; }
+.parent-tiles span { color: var(--muted); font-size: 16px; line-height: 1.4; margin-top: -4px; }
+.author-strip { margin: 0; width: 100%; background: rgba(232, 220, 199, .6); border-radius: 32px; padding: 32px 32px 32px 40px; display: flex; align-items: center; gap: 32px; }
+.author-strip__quote { width: 69px; height: auto; flex: none; }
+.author-strip > div { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.author-strip blockquote { margin: 0; font-family: var(--heading); font-size: 21px; line-height: 1.5; color: var(--ink); }
+.author-strip figcaption { color: var(--muted-strong); font-size: 16px; }
+.author-strip .btn { flex: none; }
+@media (max-width: 1023px) {
+  .parent-tiles { grid-template-columns: repeat(2, 1fr); }
+  .author-strip { flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; }
+  .author-strip__quote { width: 56px; }
+}
+@media (max-width: 639px) {
+  .parents2 { gap: 24px; }
+  .parent-tiles { gap: 12px; }
+  .parent-tiles li { padding: 20px 12px; gap: 8px; }
+  .parent-tiles img { width: 56px; height: 56px; }
+  .parent-tiles strong { font-size: 17px; }
+  .parent-tiles span { font-size: 14px; }
+  .author-strip { padding: 20px; border-radius: 24px; }
+  .author-strip blockquote { font-size: 17px; }
+  .author-strip__quote { width: 44px; }
 }
