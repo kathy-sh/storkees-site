@@ -443,3 +443,12 @@ main section[id] { scroll-margin-top: calc(var(--section) * -0.5); }
 .pd-clue { position: absolute; font-family: var(--heading); font-weight: 700; font-size: 16px; line-height: 22px; }
 .pd-book { position: absolute; transition: left .26s ease, top .26s ease, opacity .6s; }
 @media (max-width: 1023px) { .pd-phone { width: 300px; margin-inline: auto; } }
+
+/* náhledy hádanek jako tlačítka: klepnutí ukáže hádanku v telefonu */
+button.puzzle { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; transition: transform .15s ease, color .15s; }
+button.puzzle img { border-radius: 10px; transition: box-shadow .15s; }
+button.puzzle:hover { transform: translateY(-2px); color: var(--ink); }
+button.puzzle.is-active { color: var(--blue-dark); }
+button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--blue); }
+.section--cream button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px var(--blue); }
+.puzzles-hint { font-size: 15px; color: var(--muted); margin-top: -8px; }

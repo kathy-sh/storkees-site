@@ -33,9 +33,15 @@
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.2 }).observe(root);
   const active = () => visible && !document.hidden;
   let fast = false; // klidný režim: hádanka se vyřeší neviditelně a hned
-  const wait = (ms) => fast ? Promise.resolve() : new Promise((res) => {
+  // Klepnutí na náhled hádanky přeruší ukázku: čekání skončí výjimkou Jump a smyčka ukáže vybranou hádanku.
+  let jumpTo = null;
+  class Jump extends Error {}
+  const wait = (ms) => fast ? Promise.resolve() : new Promise((res, rej) => {
     let left = ms, last = performance.now();
-    const tick = (now) => { if (active()) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick); };
+    const tick = (now) => {
+      if (jumpTo !== null) return rej(new Jump());
+      if (active()) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick);
+    };
     requestAnimationFrame(tick);
   });
   let seconds = 0;
@@ -304,8 +310,19 @@
 
   const puzzles = [klickovka, sudoku, mozaika, tahovka, knihovka, zobacky, truhlovka];
 
+  // náhledy hádanek pod textem: klepnutí ukáže tu hádanku v telefonu
+  const tiles = [...document.querySelectorAll('[data-puzzle-index]')];
+  tiles.forEach((t) => t.addEventListener('click', () => {
+    jumpTo = +t.dataset.puzzleIndex;
+    const r = root.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }));
+  const markTile = (i) => tiles.forEach((t, j) => { t.classList.toggle('is-active', j === i); t.setAttribute('aria-pressed', String(j === i)); });
+
   async function show(p) {
     board.innerHTML = ''; board.className = 'pd-board';
+    finger.classList.remove('down'); hideFinger();
+    title.style.opacity = '1';
     title.textContent = p.title;
     setTools(p.tools, p.activeTool);
     setKeys(p.keys);
@@ -318,21 +335,28 @@
     let i = 0;
     for (;;) {
       const p = puzzles[i % puzzles.length];
+      markTile(i % puzzles.length);
       await show(p);
-      if (reduced) {
-        // Kdo má vypnuté animace: žádný prst ani pohyb, jen vyřešené hádanky se pomalu střídají.
-        fast = true; await p.play(); fast = false;
-        await wait(4000);
-      } else {
-        await p.play();
-        hideFinger();
-        board.classList.add('pd-solved');
-        await wait(1600);
-        stage.style.opacity = '0'; title.style.opacity = '0';
-        await wait(350);
-        title.style.opacity = '1';
+      try {
+        if (reduced) {
+          // Kdo má vypnuté animace: žádný prst ani pohyb, jen vyřešené hádanky se pomalu střídají.
+          fast = true; await p.play(); fast = false;
+          await wait(4000);
+        } else {
+          await p.play();
+          hideFinger();
+          board.classList.add('pd-solved');
+          await wait(1600);
+          stage.style.opacity = '0'; title.style.opacity = '0';
+          await wait(350);
+          title.style.opacity = '1';
+        }
+        i++;
+      } catch (e) {
+        if (!(e instanceof Jump)) throw e;
+        fast = false;
       }
-      i++;
+      if (jumpTo !== null) { i = jumpTo; jumpTo = null; }
     }
   }
 
