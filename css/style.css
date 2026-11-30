@@ -291,6 +291,7 @@ body.no-scroll { overflow: hidden; }
 .plan__head h3 { font-size: 28px; }
 .price { font-family: var(--heading); font-weight: 700; font-size: 40px; line-height: 1.1; color: var(--blue-dark); }
 .per { color: var(--muted); font-size: 15px; }
+.price .per-m { font-family: var(--body); font-weight: 400; font-size: 17px; color: var(--muted); }
 .plan hr { border: 0; height: 2px; background: var(--shade); margin: 0; }
 .plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .plan li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.4; }
@@ -498,12 +499,12 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
 @media (max-width: 639px) {
   .no-m { display: none !important; }
   .only-m { display: inline; }
-  .plans .plan, .plans .plan--big { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 16px 20px; }
-  .plans .plan > div:not(.plan__head) { display: contents; }
-  .plans .plan .plan__head { grid-column: 1; grid-row: 1; }
-  .plans .plan .plan__head h3, .plans .plan .plan__head h2 { font-size: 20px !important; }
-  .plans .plan .plan__head .chip, .plans .plan .per, .plans .plan hr, .plans .plan ul { display: none; }
-  .plans .plan .price { grid-column: 2; grid-row: 1 / span 2; font-size: 22px; }
-  .plans .plan .plan__short { display: block; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 13px; line-height: 1.4; }
-  .plans { gap: 16px; }
+  #cenik .plans .plan, #cenik .plans .plan--big { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 16px 20px; }
+  #cenik .plans .plan > div:not(.plan__head) { display: contents; }
+  #cenik .plans .plan .plan__head { grid-column: 1; grid-row: 1; }
+  #cenik .plans .plan .plan__head h3, #cenik .plans .plan .plan__head h2 { font-size: 20px !important; }
+  #cenik .plans .plan .plan__head .chip, #cenik .plans .plan .per, #cenik .plans .plan .per-m, #cenik .plans .plan hr, #cenik .plans .plan ul { display: none; }
+  #cenik .plans .plan .price { grid-column: 2; grid-row: 1 / span 2; font-size: 22px; }
+  #cenik .plans .plan .plan__short { display: block; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  #cenik .plans { gap: 16px; }
 }
