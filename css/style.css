@@ -413,3 +413,33 @@ main section[id] { scroll-margin-top: calc(var(--section) * -0.5); }
 .form-card { padding: 40px; }
 @media (max-width: 639px) { .form-card { padding: 24px; } }
 .card .hint-box { color: var(--green-dark); font-size: 15px; }
+
+/* ---------- ukázka hádanek v telefonu (js/puzzle-demo.js) ---------- */
+.pd-phone { position: relative; width: 340px; max-width: 100%; margin: 0; padding: 10px; border-radius: 48px; background: var(--ink-dark); box-shadow: 0 24px 48px rgba(89, 67, 50, .25); justify-self: center; }
+.pd-viewport { position: relative; width: 100%; aspect-ratio: 369 / 800; overflow: hidden; border-radius: 38px; background: var(--bg) url("../img/pozadi_aplikace.webp") center / cover; }
+.pd-screen { position: absolute; left: 0; top: 0; width: 369px; height: 800px; transform-origin: 0 0; font-family: var(--heading); color: var(--ink); user-select: none; }
+.pd-head { position: absolute; left: 24px; right: 24px; top: 24px; height: 56px; display: flex; align-items: center; gap: 16px; }
+.pd-head img, .pd-bottom > img, .pd-tool img { width: 56px; height: 56px; display: block; }
+.pd-title { flex: 1; font-weight: 700; font-size: 24px; line-height: 1; transition: opacity .3s; }
+.pd-clock { position: absolute; left: 0; right: 0; top: 120px; height: 48px; line-height: 48px; text-align: center; font-weight: 700; font-size: 28px; font-variant-numeric: tabular-nums; }
+.pd-stage { position: absolute; left: 24px; top: 184px; width: 321px; transition: opacity .35s; }
+.pd-board { position: relative; width: 321px; height: 321px; }
+.pd-board.pd-solved { animation: pd-pop .6s ease; }
+@keyframes pd-pop { 50% { transform: scale(1.03); } }
+.pd-keys { display: flex; gap: 8px; margin-top: 24px; }
+.pd-key { display: grid; place-items: center; background: var(--cream); border-radius: 12px; box-shadow: 0 3px 0 var(--shade); font-weight: 700; font-size: 22px; transition: transform .1s, box-shadow .1s; }
+.pd-key.down { transform: translateY(3px); box-shadow: none; }
+.pd-bottom { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 56px; display: flex; justify-content: space-between; align-items: center; }
+.pd-tools { display: flex; gap: 16px; }
+.pd-tool { width: 56px; height: 56px; border-radius: 50%; }
+.pd-tool.is-on { box-shadow: 0 0 0 2px var(--blue); }
+.pd-finger { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: rgba(64, 48, 36, .22); border: 2px solid rgba(255, 249, 239, .9); box-shadow: 0 2px 8px rgba(64, 48, 36, .25); opacity: 0; pointer-events: none; z-index: 5; }
+.pd-finger.down { background: rgba(64, 48, 36, .42); box-shadow: 0 0 0 8px rgba(64, 48, 36, .12); }
+.pd-frame { position: absolute; box-sizing: border-box; border: 10px solid transparent; border-image: url("../img/hadanky/frame.svg") 40 / 10px stretch; }
+.pd-kk { position: absolute; border-radius: 8px; display: grid; place-items: center; }
+.pd-kk img { width: 76%; height: 76%; }
+.pd-num { position: absolute; display: grid; place-items: center; font-weight: 700; line-height: 1; }
+.pd-num.sel { outline: 2px solid var(--blue); outline-offset: -2px; }
+.pd-clue { position: absolute; font-family: var(--heading); font-weight: 700; font-size: 16px; line-height: 22px; }
+.pd-book { position: absolute; transition: left .26s ease, top .26s ease, opacity .6s; }
+@media (max-width: 1023px) { .pd-phone { width: 300px; margin-inline: auto; } }
