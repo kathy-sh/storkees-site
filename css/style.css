@@ -236,6 +236,7 @@ body.no-scroll { overflow: hidden; }
 .shelf .book { width: 28.8%; top: 28.4%; } /* spodek knih sedí na poličce */
 .shelf .b1 { left: 7.7%; } .shelf .b2 { left: 36.5%; } .shelf .b3 { left: 65.4%; }
 .shelf .board { left: 1.9%; top: 76.3%; width: 96.2%; }
+.shelf .book { z-index: 1; } /* knihy stojí před poličkou (Figma) */
 .shelf .lock-open { left: 80.8%; top: 10.5%; width: 13.8%; }
 .shelf .lock-closed { left: 5.8%; top: 13.2%; width: 10.8%; }
 @media (max-width: 1023px) { .shelf { margin-inline: auto; } }
@@ -342,7 +343,7 @@ body.no-scroll { overflow: hidden; }
 .cta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
 .cta__icon { width: 104px; border-radius: 26px; box-shadow: 0 8px 20px rgba(89, 67, 50, .16); }
 .cta h2 { font-size: clamp(28px, 3.2vw, 44px); }
-.cta p { color: var(--muted); font-size: 19px; margin-top: -12px; max-width: 640px; }
+.cta p { color: var(--ink); font-size: 19px; margin-top: -12px; max-width: 640px; }
 .cta .stores { justify-content: center; }
 @media (max-width: 639px) { .cta__icon { width: 88px; border-radius: 22px; } .cta p { font-size: 16px; } }
 
@@ -438,20 +439,18 @@ main::before {
 main > * { position: relative; z-index: 1; }
 .site-footer { position: relative; }
 .site-footer::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px);
-  /* spodek pozadí aplikace, zvětšený přes celou šířku bez zkreslení (jako cover v aplikaci) */
-  height: min(calc(100vw * 746 / 852), 600px);
-  background: url("../img/vlna_dole.svg") center bottom / 100% auto no-repeat; pointer-events: none;
-  /* kde se kopce do pásu nevejdou celé (široký displej), horní okraj se rozplyne do pozadí */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 2px); pointer-events: none;
+  /* kopce jako v aplikaci, nakreslené pro širokou obrazovku (img/vlna_dole.svg, 1440 × 440) */
+  height: calc(100vw * 440 / 1440);
+  background: url("../img/vlna_dole.svg") center bottom / 100% auto no-repeat;
 }
-@media (max-width: 639px) { .site-footer::before { -webkit-mask-image: none; mask-image: none; }
-}
+/* mobil má tvar jako aplikace: spodek pozadí aplikace (img/vlna_dole_mobil.svg) */
+@media (max-width: 639px) { .site-footer::before { height: calc(100vw * 746 / 852); background-image: url("../img/vlna_dole_mobil.svg"); } }
 
 /* skok na sekci z menu: nadpis těsně pod hlavičkou, ne o celou mezeru sekce níž */
 main section[id] { scroll-margin-top: calc(var(--section) * -0.5); }
 #jak-to-funguje, #pribehy, #stahnout { scroll-margin-top: 24px; }
-#stahnout { padding-bottom: calc(var(--section) + 48px) !important; } /* odznaky nad vlnami patičky */
+#stahnout { padding-bottom: 40px !important; } /* podle Figmy */
 
 /* karta s formulářem */
 .form-card { padding: 40px; }
@@ -545,3 +544,6 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
   .author-strip blockquote { font-size: 17px; }
   .author-strip__quote { width: 44px; }
 }
+
+/* hlavička na počítači: okraje 112 px jako ve Figmě (web_hlavicka) */
+@media (min-width: 1280px) { .site-header .wrap { max-width: 1440px; padding-inline: 112px; } }
