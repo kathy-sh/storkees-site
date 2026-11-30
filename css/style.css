@@ -492,3 +492,18 @@ button.puzzle:hover { transform: translateY(-2px); color: var(--ink); }
 button.puzzle.is-active { color: var(--blue-dark); }
 button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--blue); }
 .section--cream button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px var(--blue); }
+
+/* ---------- mobil: kratší texty a krátký ceník (podle Figmy, mobil 390) ---------- */
+.only-m, .plan__short { display: none; }
+@media (max-width: 639px) {
+  .no-m { display: none !important; }
+  .only-m { display: inline; }
+  .plans .plan, .plans .plan--big { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 16px 20px; }
+  .plans .plan > div:not(.plan__head) { display: contents; }
+  .plans .plan .plan__head { grid-column: 1; grid-row: 1; }
+  .plans .plan .plan__head h3, .plans .plan .plan__head h2 { font-size: 20px !important; }
+  .plans .plan .plan__head .chip, .plans .plan .per, .plans .plan hr, .plans .plan ul { display: none; }
+  .plans .plan .price { grid-column: 2; grid-row: 1 / span 2; font-size: 22px; }
+  .plans .plan .plan__short { display: block; grid-column: 1; grid-row: 2; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .plans { gap: 16px; }
+}
