@@ -44,8 +44,9 @@
     };
     requestAnimationFrame(tick);
   });
-  let seconds = 0;
-  setInterval(() => { if (active()) { seconds++; clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'); } }, 1000);
+  let seconds = 0, ticking = false; // časomíra stojí, jakmile je hádanka vyřešená
+  const stopClock = () => { ticking = false; }; // volá ji poslední tah každé hádanky
+  setInterval(() => { if (ticking && active()) { seconds++; clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'); } }, 1000);
 
   // ---------- prst ----------
   const BX = 24, BY = 184; // levý horní roh desky na obrazovce
@@ -113,8 +114,8 @@
       moves.slice(0, 14).forEach((m) => { g[m.r][m.c] = m.v; }); draw();
       const center = (m) => [10 + 8 + m.c * (cs + 4) + cs / 2, 10 + 8 + m.r * (cs + 4) + cs / 2];
       for (const m of moves.slice(14)) {
-        await tap(...center(m), () => { g[m.r][m.c] = 'K'; draw(); });
-        if (m.v === 'L') await tap(...center(m), () => { g[m.r][m.c] = 'L'; draw(); });
+        await tap(...center(m), () => { g[m.r][m.c] = 'K'; draw(); if (m.v === 'K' && m === moves[moves.length - 1]) stopClock(); });
+        if (m.v === 'L') await tap(...center(m), () => { g[m.r][m.c] = 'L'; draw(); if (m === moves[moves.length - 1]) stopClock(); });
       }
     },
   };
@@ -139,7 +140,7 @@
       for (const m of moves.slice(16)) {
         const [x, y] = pos(m.r, m.c);
         await tap(10 + x + cw / 2, 10 + y + ch / 2, () => { Object.values(cells).forEach((e) => e.classList.remove('sel')); cells[m.r + ',' + m.c].classList.add('sel'); });
-        await pressKey(+m.v, 6, () => { g[m.r][m.c] = m.v; draw(); });
+        await pressKey(+m.v, 6, () => { g[m.r][m.c] = m.v; draw(); if (m === moves[moves.length - 1]) stopClock(); });
       }
       Object.values(cells).forEach((e) => e.classList.remove('sel'));
     },
@@ -172,7 +173,7 @@
       const runs = [[4, 1, 6], [5, 2, 5], [6, 3, 4], [0, 1, 2], [0, 5, 6]];
       for (const [r, a, b] of runs) {
         const pts = [];
-        for (let c = a; c <= b; c++) pts.push([gx + c * cs + cs / 2, gy + r * cs + cs / 2, () => { g[r][c] = true; draw(); }]);
+        for (let c = a; c <= b; c++) pts.push([gx + c * cs + cs / 2, gy + r * cs + cs / 2, () => { g[r][c] = true; draw(); if (sol.every((row, rr) => [...row].every((ch, cc) => (ch === '#') === g[rr][cc]))) stopClock(); }]);
         await drag(pts, 130);
       }
       hideFinger(); await wait(300);
@@ -208,7 +209,7 @@
       while (n < path.length) {
         const pts = [[...to(path[n - 1])]];
         let j = n;
-        do { const idx = j; pts.push([...to(path[idx]), () => { n = idx + 1; draw(); }]); j++; } while (j < path.length && !nums[path[j - 1]]);
+        do { const idx = j; pts.push([...to(path[idx]), () => { n = idx + 1; draw(); if (n === path.length) stopClock(); }]); j++; } while (j < path.length && !nums[path[j - 1]]);
         await drag(pts, 150);
       }
     },
@@ -230,7 +231,7 @@
       for (const [i, to] of [[1, 3], [2, 0], [9, 4], [7, 3], [4, 3], [0, 4]]) {
         const b = books[i]; const from = mid(b); const old = b.pos; b.pos = to; const end = mid(b); b.pos = old;
         await fingerTo(...from); finger.classList.add('down'); await wait(120);
-        b.pos = to; place(); await fingerTo(...end, 260); await wait(100); finger.classList.remove('down'); await wait(150);
+        b.pos = to; place(); if (i === 0) stopClock(); await fingerTo(...end, 260); await wait(100); finger.classList.remove('down'); await wait(150);
       }
       hideFinger(); await wait(200);
       books[0].pos = 6.5; place(); els[0].style.opacity = '0';
@@ -263,7 +264,7 @@
       for (const m of moves.slice(7)) {
         const [x, y] = p(m.r, m.c);
         await tap(10 + x + cs / 2, 10 + y + cs / 2, () => { Object.values(cells).forEach((e) => e.classList.remove('sel')); cells[m.r + ',' + m.c].classList.add('sel'); });
-        await pressKey(+m.v, 4, () => { g[m.r][m.c] = m.v; draw(); });
+        await pressKey(+m.v, 4, () => { g[m.r][m.c] = m.v; draw(); if (m === moves[moves.length - 1]) stopClock(); });
       }
       Object.values(cells).forEach((e) => e.classList.remove('sel'));
     },
@@ -302,7 +303,7 @@
       const pts = [];
       for (let c = 0; c < 6; c++) pts.push([...at(2, c), () => { if (!m[2][c]) { m[2][c] = 'dot'; draw(); } }]);
       await drag(pts, 120);
-      for (const [r, c] of [[3, 3], [3, 5], [0, 0], [0, 2]]) await tap(...at(r, c), () => { m[r][c] = 'candle'; draw(); });
+      for (const [r, c] of [[3, 3], [3, 5], [0, 0], [0, 2]]) await tap(...at(r, c), () => { m[r][c] = 'candle'; draw(); if (r === 0 && c === 2) stopClock(); });
       hideFinger(); await wait(250);
       solved = true; draw();
     },
@@ -327,7 +328,7 @@
     setTools(p.tools, p.activeTool);
     setKeys(p.keys);
     stage.style.opacity = '1';
-    seconds = 20 + Math.floor(Math.random() * 40);
+    seconds = 20 + Math.floor(Math.random() * 40); ticking = true;
     clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   }
 
@@ -340,10 +341,11 @@
       try {
         if (reduced) {
           // Kdo má vypnuté animace: žádný prst ani pohyb, jen vyřešené hádanky se pomalu střídají.
-          fast = true; await p.play(); fast = false;
+          fast = true; await p.play(); fast = false; ticking = false;
           await wait(4000);
         } else {
           await p.play();
+          ticking = false;
           hideFinger();
           board.classList.add('pd-solved');
           await wait(1600);
