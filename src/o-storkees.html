@@ -1,0 +1,57 @@
+<!-- page: o | O Storkees | Ahoj, jsem Kača | Storkees tvoří Kača, máma čtyř dětí. Jak vznikly příběhy s logickými hádankami a jak jí napsat nápad nebo vzkaz. -->
+<section class="page-hero" style="padding-bottom:var(--section)">
+  <div class="wrap split">
+    <div class="stack">
+      <span class="chip chip--gold" style="align-self:flex-start">O Storkees</span>
+      <h1>Ahoj, jsem Kača</h1>
+      <p class="lead">Jsem máma čtyř dětí. Když jsem pro své nejstarší děti hledala únikovky, žádná nebyla úplně taková, jakou bych si představovala. Už delší dobu jsem navíc v hlavě nosila nápad na hru, se kterou by si děti trénovaly logiku. Jednoho dne se to spojilo a vznikly příběhy, ve kterých jsou překážkami logické hádanky.</p>
+    </div>
+    <div class="covers" aria-hidden="true">
+      <img class="c1" src="img/obalka_lesni_strazci.webp" alt="" width="720" height="720">
+      <img class="c2" src="img/obalka_bohous.webp" alt="" width="720" height="720">
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="wrap">
+    <div class="section-head"><h2>Storkees tvořím sama</h2></div>
+    <div class="grid grid-3">
+      <article class="card card--bg"><h3>Vymýšlím a stavím</h3><p>Vymýšlím příběhy, stavím hádanky a ladím každou obrazovku do posledního detailu.</p></article>
+      <article class="card card--bg"><h3>Moje děti hrají první</h3><p>Každý příběh projdou nejdřív moje děti. Kde se zaseknou nebo se nudí, tam to předělám.</p></article>
+      <article class="card card--bg"><h3>Umělá inteligence jen jako ruce navíc</h3><p>Pomáhají mi nástroje umělé inteligence. Nic ale nejde do aplikace, aniž bych to prošla, upravila a vyzkoušela.</p></article>
+    </div>
+    <div class="quote" style="margin-top:48px">
+      <p class="h" style="font-weight:400;font-size:24px">Ať vám to myslí a užijte si každou záhadu!</p>
+      <p class="h" style="font-size:28px;color:var(--blue-dark)">Kača</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="napiste-mi">
+  <div class="wrap contact-layout contact-layout--wide">
+    <div class="stack" style="padding-top:24px">
+      <h2>Napište mi</h2>
+      <p class="lead">Máte nápad na příběh nebo hádanku? Něco vás potěšilo, nebo naopak zlobilo? Vymyslely vaše děti vlastní záhadu? Ráda si to přečtu. Nejlepší nápady často přicházejí od těch, kdo hrají.</p>
+      <p class="muted" style="font-size:16px">Potřebujete poradit s nákupem nebo nastavením? <a href="podpora.html">Podpora</a></p>
+    </div>
+    <div class="card form-card" style="padding:40px">
+      <form class="form" data-demo>
+        <fieldset class="field"><legend>O čem chcete psát?</legend>
+          <div class="topics">
+            <input type="radio" name="tema" id="t1" value="Nápad" checked><label for="t1">Nápad</label>
+            <input type="radio" name="tema" id="t2" value="Pochvala"><label for="t2">Pochvala</label>
+            <input type="radio" name="tema" id="t3" value="Něco nefunguje"><label for="t3">Něco nefunguje</label>
+            <input type="radio" name="tema" id="t4" value="Jen tak"><label for="t4">Jen tak</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="o-jmeno">Jméno (nepovinné)</label><input id="o-jmeno" name="jmeno" autocomplete="name" placeholder="Jak vám mám říkat?"></div>
+        <div class="field"><label for="o-email">E-mail (když chcete odpověď)</label><input id="o-email" name="email" type="email" autocomplete="email" placeholder="vas@email.cz"></div>
+        <div class="field"><label for="o-zprava">Zpráva</label><textarea id="o-zprava" name="zprava" required placeholder="Sem patří všechno, co mi chcete říct." style="min-height:160px"></textarea></div>
+        <p class="hint-box">Prosím, nepište do zprávy jména ani jiné údaje o dětech. Přezdívka ze hry stačí.</p>
+        <button class="btn btn--block" type="submit">Poslat Kače</button>
+      </form>
+      <div class="thanks" role="status">{{thanks-icon}}<h2>Děkuju, přečtu si to!</h2><p class="muted">Každou zprávu čtu sama. Když jste nechali e-mail, ozvu se.</p></div>
+    </div>
+  </div>
+</section>
