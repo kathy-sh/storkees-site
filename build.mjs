@@ -7,8 +7,9 @@ const header = read('./src/partials/header.html');
 const footer = read('./src/partials/footer.html');
 
 const snippets = {
-  'store:gp': `<span class="store store--soon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="3.5" stroke="#FFF9EF" stroke-width="2.2"/><circle cx="14" cy="21.5" r="1.4" fill="#FFF9EF"/></svg><span><small>Brzy na</small><strong>Google Play</strong></span></span>`,
-  'store:as': `<span class="store store--soon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="3.5" stroke="#FFF9EF" stroke-width="2.2"/><circle cx="14" cy="21.5" r="1.4" fill="#FFF9EF"/></svg><span><small>Později na</small><strong>App Store</strong></span></span>`,
+  // Oficiální odznaky obchodů (česky, od Googlu a Applu). Do vydání aplikace nikam nevedou.
+  'store:gp': `<span class="badge"><img src="img/odznak_google_play.png" alt="Google Play" width="188" height="56"></span>`,
+  'store:as': `<span class="badge"><img src="img/odznak_app_store.svg" alt="App Store" width="168" height="56"></span>`,
   'tick:green': `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#556B35"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#FFF9EF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   'tick:blue': `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#597E90"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#FFF9EF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   'tick:gold': `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#D4A455"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#FFF9EF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
