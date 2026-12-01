@@ -570,7 +570,7 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
   h1 { font-size: 44px; }
   h2, .cta h2 { font-size: 36px; }
   .art { max-width: 496px; }
-  .puzzles { gap: 16px 8px; }
+  .puzzles { gap: 16px; }
   #duvera { padding-bottom: 64px; }
   .plans { max-width: none; }
   .price, .plan--big .price { font-size: 32px; }
@@ -646,7 +646,6 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
   .cta { gap: 20px; }
   .cta h2 { font-size: 30px; text-wrap: wrap; }
   .hero h1 { margin-top: 0; line-height: 1.15; }
-  #duvera .trust { align-items: start; }
   .parent-tiles span { margin-top: 0; line-height: 1.55; }
   #cenik .links-row .btn { font-size: 22px; }
 
@@ -663,3 +662,9 @@ main { padding-bottom: 0; }
 /* ilustrace v úvodu podstránek na tabletu a mobilu (Figma web_t02, web_t06, web_m06) */
 @media (min-width: 640px) and (max-width: 1023px) { .circle-art { width: 537px; } .covers { width: 440px; } }
 @media (max-width: 639px) { .covers { width: 308px; } }
+/* hamburger a křížek bez pozadí a stínu (Figma btn_menu, btn_zavrit) */
+.menu-btn { background: none; box-shadow: none; margin-bottom: 0; transition: background-color .15s; }
+.menu-btn:hover { background: rgba(232, 220, 199, .6); }
+.menu-btn:active { transform: none; background: var(--sand); }
+/* mobil: náhledy hádanek 76 px s mezerou 12, čtyři vyplní šířku */
+@media (max-width: 639px) { .puzzles { gap: 16px 12px; } .puzzle { width: 76px; } .puzzle img { width: 76px; height: 76px; } }
