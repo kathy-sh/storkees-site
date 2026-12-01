@@ -547,3 +547,119 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
 
 /* hlavička na počítači: okraje 112 px jako ve Figmě (web_hlavicka) */
 @media (min-width: 1280px) { .site-header .wrap { max-width: 1440px; padding-inline: 112px; } }
+
+/* ==========================================================================
+   Domů podle Figmy: počítač web_01_domu, tablet web_t01_domu, mobil web_m01_domu
+   ========================================================================== */
+#duvera { padding-bottom: 96px; }
+#cenik .links-row { margin-top: 48px; }
+#otazky .section-head { margin-bottom: 40px; }
+#otazky .links-row { margin-top: 40px; }
+.plan { gap: 24px; }
+.plan ul { gap: 24px; }
+.site-footer ul { line-height: 22px; }
+.site-footer h2 { line-height: 23px; }
+.site-footer .bottom { padding-top: 48px; }
+
+/* počítač: úvod s mezerou 64 (telefony 496 široké), pruh důvěry 1216 px jako ve Figmě */
+@media (min-width: 1024px) { .hero .split { gap: 64px; } }
+@media (min-width: 1280px) { #duvera .trust { margin-inline: -48px; } }
+
+/* tablet (a mobil, pokud ho níže nic nepřepíše) */
+@media (max-width: 1023px) {
+  h1 { font-size: 44px; }
+  h2, .cta h2 { font-size: 36px; }
+  .art { max-width: 496px; }
+  .puzzles { gap: 16px 8px; }
+  #duvera { padding-bottom: 64px; }
+  .plans { max-width: none; }
+  .price, .plan--big .price { font-size: 32px; }
+  .plan__head h3, .plan--big .plan__head h3 { font-size: 28px !important; }
+  .author-strip blockquote { font-size: 20px; }
+  .cta__icon { width: 128px; border-radius: 31px; }
+  .site-footer { padding: 48px 0 32px; }
+  .site-footer .brand img { height: 28px; }
+  .site-footer .brand p { display: none; }
+  .site-footer .cols { grid-template-columns: 159px 159px; gap: 32px 24px; }
+  .site-footer .bottom { margin-top: 32px; padding-top: 0; border-top: 0; flex-direction: column; gap: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .story img, .story .cover-soon { aspect-ratio: 292 / 230; }
+}
+
+/* mobil */
+@media (max-width: 639px) {
+  h1 { font-size: 36px; }
+  #jak-to-funguje h2, #pribehy h2, #hadanky h2, #pohadky h2, #cenik h2, #otazky h2 { font-size: 32px; }
+  .hero { padding-top: 16px; padding-bottom: 48px; }
+  .hero .split { gap: 24px; }
+  .hero .stores { padding-top: 0 !important; }
+  /* jen telefon s domovskou obrazovkou, rovně (Figma ukazka_telefonu 342 × 528) */
+  .art { max-width: 342px; aspect-ratio: 342 / 528; }
+  .art .blob, .art .ph-story { display: none; }
+  .art .ph-home { left: 2.1%; top: -1%; width: 95.6%; transform: none; }
+
+  /* nadpisy sekcí vlevo, mezera k obsahu 16 */
+  #jak-to-funguje .section-head, #pribehy .section-head, #cenik .section-head, #otazky .section-head { align-items: flex-start; text-align: left; margin: 0 0 16px; }
+  #pro-rodice h2 { font-size: 28px; }
+
+  /* důvěra: čtyři kartičky 2 × 2 */
+  #duvera .trust { grid-template-columns: 1fr 1fr; gap: 16px; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  #duvera .trust__item { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; background: var(--cream); border-radius: 24px; box-shadow: var(--shadow-card); }
+  #duvera .trust__icon { width: 40px; height: 40px; }
+  #duvera .trust__item strong { font-size: 17px; }
+  #duvera .trust__item > div span { font-size: 14px; margin-top: 4px; }
+  #duvera .trust__item > div span span { margin-top: 0; }
+
+  /* jak to funguje: nízké karty */
+  #jak-to-funguje .grid { gap: 16px; }
+  .step { padding: 16px 72px 16px 16px; gap: 4px; border-radius: 24px; }
+  .step h3 { font-size: 18px; }
+  .step p { font-size: 15px; line-height: 1.5; }
+
+  /* příběhy: vodorovné karty, štítek s cenou pod názvem */
+  #pribehy .grid { gap: 16px; }
+  .story { gap: 16px; border-radius: 24px; }
+  .story .stack-16 { flex: 1; min-width: 0; }
+  .story .chips { order: 2; }
+  .story .chips .chip + .chip { display: none; }
+  .story .txt { padding: 0; gap: 8px; }
+  .story h3 { font-size: 18px; }
+  .story .txt p { font-size: 14px; }
+
+  /* pohádky: tři knihy na poličce, bez podkladu */
+  .shelf { max-width: 342px; aspect-ratio: 342 / 145; }
+  .shelf .blob { display: none; }
+  .shelf .book { width: 30.4%; top: 0; }
+  .shelf .b1 { left: 2.3%; } .shelf .b2 { left: 34.8%; } .shelf .b3 { left: 67.5%; }
+  .shelf .board { left: 0; top: 86.9%; width: 100%; }
+
+  .author-strip__quote { width: 46px; }
+  .author-strip blockquote { font-size: 17px; }
+  .cta__icon { width: 88px; border-radius: 21px; }
+
+  /* ceník a otázky */
+  #cenik .links-row, #otazky .links-row { margin-top: 16px; }
+  #otazky .links-row { align-items: flex-start; }
+  .faq summary { padding: 24px 20px; font-size: 20px; }
+
+  .cta { gap: 20px; }
+  .cta h2 { font-size: 30px; text-wrap: wrap; }
+  .hero h1 { margin-top: 0; line-height: 1.15; }
+  #duvera .trust { align-items: start; }
+  .parent-tiles span { margin-top: 0; line-height: 1.55; }
+  #cenik .links-row .btn { font-size: 22px; }
+
+  .site-footer .cols { grid-template-columns: 1fr 1fr; }
+}
+/* poslední sekce leží přímo na kopcích před patičkou, bez další mezery (Figma) */
+main { padding-bottom: 0; }
+/* textové stránky: obsah 720 px jako ve Figmě (okraje stránky se přičítají, jinak by se text na počítači zúžil) */
+.wrap.doc { max-width: calc(720px + 2 * var(--pad)); }
+/* podstránky: nadpis úvodu 56 px na jeden řádek, text pod ním do 720 px (Figma web_02 až web_06) */
+@media (min-width: 1024px) { .page-hero h1 { font-size: 56px; } }
+.page-hero .section-head { max-width: 1120px; }
+.page-hero .section-head > p { max-width: 720px; }
+/* ilustrace v úvodu podstránek na tabletu a mobilu (Figma web_t02, web_t06, web_m06) */
+@media (min-width: 640px) and (max-width: 1023px) { .circle-art { width: 537px; } .covers { width: 440px; } }
+@media (max-width: 639px) { .covers { width: 308px; } }
