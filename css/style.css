@@ -732,3 +732,4 @@ main { padding-bottom: 0; }
 }
 /* O Storkees: úvod jen s textem, odstavec do 720 px */
 @media (max-width: 639px) { .about-cards { gap: 12px; } .about-cards .card { padding: 20px; } .quote p.h { font-size: 22px !important; } }
+@media (max-width: 639px) { .faq-group h2 { font-size: 24px; } }
