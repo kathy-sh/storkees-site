@@ -72,7 +72,7 @@ p { margin: 0; text-wrap: pretty; }
 .stack { display: flex; flex-direction: column; gap: 24px; }
 .stack-16 { display: flex; flex-direction: column; gap: 16px; }
 .center { text-align: center; align-items: center; }
-.section-head { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; max-width: 760px; margin: 0 auto 48px; }
+.section-head { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; max-width: 800px; margin: 0 auto 48px; }
 .split { display: grid; grid-template-columns: 1fr auto; gap: var(--gap-col); align-items: center; }
 .split--even { grid-template-columns: 1fr 1fr; }
 .split--reverse > :first-child { order: 2; }
@@ -693,3 +693,22 @@ main { padding-bottom: 0; }
 .tour-scene.go .tour-strip { transform: translateY(var(--by)); transition: transform var(--ms) cubic-bezier(.45, .05, .2, 1); }
 .tour-head { opacity: 0; transition: opacity .2s; }
 .tour-scene.go .tour-head { opacity: 1; }
+
+/* ---------- Pro rodiče (Figma web_02, web_t02, web_m02): stejné prvky jako Domů ---------- */
+@media (min-width: 1024px) { .parent-tiles--3 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1023px) {
+  .family-steps { grid-template-columns: 1fr; gap: 16px; }
+  .family-steps .card { flex-direction: row; align-items: center; padding: 20px 24px; gap: 16px; }
+}
+@media (max-width: 639px) {
+  .section-head.m-left { align-items: flex-start; text-align: left; margin: 0 0 16px; }
+  .section-head.m-left h2 { font-size: 32px; }
+  .skill-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .skill-cards .card { padding: 16px; gap: 4px; border-radius: 24px; }
+  .skill-cards h3 { font-size: 18px; }
+  .skill-cards p { font-size: 15px; line-height: 1.5; }
+  .family-steps { gap: 12px; }
+  .family-steps .card { padding: 16px; border-radius: 24px; }
+  .family-steps .num { width: 40px; height: 40px; font-size: 20px; }
+  .family-steps h3 { font-size: 18px; }
+}
