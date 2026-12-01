@@ -662,9 +662,13 @@ main { padding-bottom: 0; }
 /* ilustrace v úvodu podstránek na tabletu a mobilu (Figma web_t02, web_t06, web_m06) */
 @media (min-width: 640px) and (max-width: 1023px) { .circle-art { width: 537px; } .covers { width: 440px; } }
 @media (max-width: 639px) { .covers { width: 308px; } }
-/* hamburger a křížek bez pozadí a stínu (Figma btn_menu, btn_zavrit) */
-.menu-btn { background: none; box-shadow: none; margin-bottom: 0; transition: background-color .15s; }
-.menu-btn:hover { background: rgba(232, 220, 199, .6); }
-.menu-btn:active { transform: none; background: var(--sand); }
+/* hamburger a křížek bez pozadí a stínu (Figma btn_menu, btn_zavrit): odezva změnou barvy a velikosti ikony */
+.menu-btn { background: none; box-shadow: none; margin-bottom: 0; color: var(--ink); }
+.menu-btn path { stroke: currentColor; }
+.menu-btn svg { transition: transform .15s ease-out; }
+.menu-btn:hover { color: var(--blue-dark); }
+.menu-btn:hover svg { transform: scale(1.12); }
+.menu-btn:active { transform: none; color: var(--blue-dark); }
+.menu-btn:active svg { transform: scale(.9); }
 /* mobil: náhledy hádanek 76 px s mezerou 12, čtyři vyplní šířku */
 @media (max-width: 639px) { .puzzles { gap: 16px 12px; } .puzzle { width: 76px; } .puzzle img { width: 76px; height: 76px; } }
