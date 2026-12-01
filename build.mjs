@@ -2,6 +2,10 @@
 // Spuštění: node build.mjs
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
+// Kde web na serveru leží: chybové stránky se ukazují na jakékoli adrese, proto mají <base>.
+// Na vlastní doméně změnit na '/'.
+const SITE_BASE = process.env.SITE_BASE ?? '/storkees-site/';
+
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const header = read('./src/partials/header.html');
 const footer = read('./src/partials/footer.html');
@@ -28,6 +32,7 @@ for (const file of readdirSync(new URL('./src/', import.meta.url)).filter((f) =>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+${id === 'chyba' ? '<base href="' + SITE_BASE + '">' : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">

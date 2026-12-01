@@ -35,3 +35,14 @@
     });
   });
 })();
+
+// Chybová stránka: nápověda se ukáže po klepnutí na otazník, jako v aplikaci.
+document.querySelectorAll('[data-error-hint]').forEach((box) => {
+  const btn = box.querySelector('button');
+  const bubble = box.querySelector('p');
+  btn.addEventListener('click', () => {
+    const open = bubble.hidden;
+    bubble.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});

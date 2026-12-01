@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<base href="/storkees-site/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web se upravuje</title>
+<meta name="description" content="Storkees | Web se právě upravuje. Za chvíli bude zpátky.">
+<!-- Dokud aplikace nevyjde, vyhledávače web neukazují. Před spuštěním smazat (a robots.txt). -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5EEDF">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/Mali-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="visually-hidden" href="#obsah">Přeskočit na obsah</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Storkees, domů"><img src="img/logo.svg" alt="Storkees" width="142" height="28"></a>
+    <nav class="nav" aria-label="Hlavní menu">
+      <a href="index.html#pribehy">Příběhy</a>
+      <a href="index.html#hadanky">Hádanky</a>
+      <a href="index.html#pohadky">Pohádky</a>
+      <a href="pro-rodice.html">Pro rodiče</a>
+      <a href="cenik.html">Ceník</a>
+      <a href="o-storkees.html">O Storkees</a>
+      <a href="podpora.html">Podpora</a>
+    </nav>
+    <a class="btn btn--m" href="index.html#stahnout">Stáhnout</a>
+    <button class="menu-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Otevřít menu">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="drawer" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
+  <div class="drawer__top">
+    <a class="logo" href="index.html" aria-label="Storkees, domů"><img src="img/logo.svg" alt="Storkees" width="142" height="28"></a>
+    <button class="menu-btn" type="button" data-menu-close aria-label="Zavřít menu" style="display:grid">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#594332" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html">Domů</a>
+    <a href="index.html#pribehy">Příběhy</a>
+    <a href="index.html#hadanky">Hádanky</a>
+    <a href="index.html#pohadky">Pohádky</a>
+    <a href="pro-rodice.html">Pro rodiče</a>
+    <a href="cenik.html">Ceník</a>
+    <a href="o-storkees.html">O Storkees</a>
+    <a href="podpora.html">Podpora</a>
+  </nav>
+  <span class="badge"><img src="img/odznak_google_play.png" alt="Google Play" width="188" height="56"></span>
+</div>
+
+<main id="obsah">
+<section class="page-hero error-page">
+  <div class="wrap">
+    <div class="error-board" role="img" aria-label="503">
+      <span class="error-tile">5</span><span class="error-tile error-tile--lock"><img src="img/hadanky/lock.webp" alt="" width="160" height="160"></span><span class="error-tile">3</span>
+    </div>
+    <div class="section-head m-left">
+      <h1>Web se právě upravuje</h1>
+      <p class="lead">Za chvíli bude zpátky. Aplikace v telefonu funguje dál.</p>
+    </div>
+    <div class="links-row"><button type="button" class="btn" onclick="location.reload()">Zkusit znovu</button></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <img src="img/logo.svg" alt="Storkees" width="162" height="32">
+        <p>Logická únikovka pro děti. Příběhy, hádanky a pohádky bez reklam a bez účtu.</p>
+      </div>
+      <nav aria-label="Aplikace">
+        <h2>Aplikace</h2>
+        <ul>
+          <li><a href="index.html#pribehy">Příběhy</a></li>
+          <li><a href="index.html#hadanky">Hádanky</a></li>
+          <li><a href="index.html#pohadky">Pohádky</a></li>
+          <li><a href="cenik.html">Ceník</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Pro rodiče">
+        <h2>Pro rodiče</h2>
+        <ul>
+          <li><a href="o-storkees.html">O Storkees</a></li>
+          <li><a href="pro-rodice.html">Pro rodiče</a></li>
+          <li><a href="podpora.html">Časté otázky</a></li>
+          <li><a href="podpora.html#kontakt">Podpora a kontakt</a></li>
+          <li><a href="ochrana-soukromi.html">Ochrana soukromí</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Storkees</span>
+      <span>Provozovatel: Kateřina Šmachová Horková, IČO 09159126, Rezkova 2960/6, 700 30 Ostrava-Zábřeh</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/puzzle-demo.js" defer></script>
+<script src="js/app-tour.js" defer></script>
+
+</body>
+</html>

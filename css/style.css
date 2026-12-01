@@ -733,3 +733,27 @@ main { padding-bottom: 0; }
 /* O Storkees: úvod jen s textem, odstavec do 720 px */
 @media (max-width: 639px) { .about-cards { gap: 12px; } .about-cards .card { padding: 20px; } .quote p.h { font-size: 22px !important; } }
 @media (max-width: 639px) { .faq-group h2 { font-size: 24px; } }
+
+/* ---------- chybové stránky (404, chyba, údržba): číslo jako deska Klíčkovky, nula je zámek ---------- */
+.error-page { padding-bottom: var(--section); }
+.error-page .wrap { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.error-board { display: flex; gap: 8px; padding: 18px; border: 14px solid transparent; border-image: url("../img/hadanky/frame.svg") 40 / 14px stretch; background: var(--sand); border-radius: 8px; }
+.error-tile { width: 104px; height: 104px; display: grid; place-items: center; background: var(--cream); border-radius: 12px; box-shadow: 0 3px 0 var(--shade); font-family: var(--heading); font-weight: 700; font-size: 72px; line-height: 1; color: var(--ink); }
+.error-tile--lock img { width: 76%; height: auto; }
+.error-tile--lock { animation: error-wiggle 3.2s ease-in-out infinite; }
+.error-tile--lock + .error-tile--lock { animation-delay: .4s; }
+@keyframes error-wiggle { 0%, 82%, 100% { transform: none; } 86% { transform: rotate(-8deg); } 90% { transform: rotate(7deg); } 94% { transform: rotate(-4deg); } }
+.error-page .section-head { margin: 0; }
+.error-hint { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.error-hint__btn { border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; transition: transform .15s; }
+.error-hint__btn:hover { transform: scale(1.06); }
+.error-hint__btn:active { transform: scale(.94); }
+.error-hint__bubble { margin: 0; background: var(--cream); border-radius: 20px; box-shadow: var(--shadow-card); padding: 14px 20px; font-size: 17px; color: var(--ink); max-width: 360px; text-align: center; }
+@media (max-width: 639px) {
+  .error-page .wrap { align-items: flex-start; }
+  .error-board { align-self: center; padding: 12px; gap: 6px; }
+  .error-tile { width: 80px; height: 80px; font-size: 56px; }
+  .error-hint { align-items: flex-start; }
+  .error-hint__bubble { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .error-tile--lock { animation: none; } }
