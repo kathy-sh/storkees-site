@@ -1,7 +1,7 @@
 // Ukázka aplikace v předním telefonu v úvodu Domů: skutečné obrazovky
 // z aplikace (img/ukazka/, vyrábí je tool/snapshots/web_ukazka_test.dart
 // v repozitáři storkees). Domů → Příběhy → Muzeum → předčítání první strany
-// → Hádanky → Pohádky → profil s trofejemi a zase Domů. Žádný prst: klepnutí
+// → Hádanky → Pohádky s poličkami → profil s trofejemi a zase Domů. Žádný prst: klepnutí
 // je vidět jen na promáčknutém tlačítku, jako v aplikaci.
 (() => {
   const phone = document.querySelector('[data-app-tour]');
@@ -12,7 +12,7 @@
 
   // obrázky: celé obrazovky a výřezy předčítání (slovo 1 až 11 nad 4_cteni)
   const names = ['1_domu', '2_pribehy', '2_pribehy_muzeum', '3_detail', '3_detail_stisk',
-    '4_strana', '4_cteni', '5_hadanky', '6_pohadky', '6_pohadky_stisk', '7_profil_cely'];
+    '4_strana', '4_cteni', '5_hadanky', '6_pohadky', '6_pohadky_dole', '6_pohadky_dole_stisk', '7_profil_cely'];
   const words = Array.from({ length: 11 }, (_, i) => `4_slovo_${i + 1}`);
   const img = {};
   img['1_domu'] = screen.querySelector('img');
@@ -91,7 +91,9 @@
       await sleep(2000);
       await show('6_pohadky');
       await sleep(2000);
-      await show('6_pohadky_stisk', 'cut');    // stisk avatara
+      await show('6_pohadky_dole', 'scroll');   // posun k poličkám
+      await sleep(2200);
+      await show('6_pohadky_dole_stisk', 'cut'); // stisk avatara
       await sleep(260);
       const profile = img['7_profil_cely'];
       await show('7_profil_cely', 'push');
