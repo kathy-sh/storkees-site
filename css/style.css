@@ -720,3 +720,13 @@ main { padding-bottom: 0; }
   .family-steps .step__num { font-size: 120px; line-height: 120px; right: -6px; bottom: -24px; }
 }
 @media (max-width: 639px) { .family-steps .step { padding: 20px 72px 20px 16px; } .family-steps .step__num { bottom: -28px; } }
+/* Ceník (Figma web_03): krátké karty tarifů, nadpis na střed jen od tabletu výš */
+.plans--short .plan { gap: 12px; }
+.plans--short .plan__head h2 { font-size: 28px; }
+.plans--short .plan--big .plan__head h2 { font-size: 32px; }
+.plan__what { color: var(--ink); font-size: 17px; line-height: 1.5; margin-top: 12px; }
+@media (min-width: 640px) { .section-head.m-left { align-items: center; text-align: center; } }
+@media (max-width: 639px) {
+  .price-tiles { grid-template-columns: repeat(3, 1fr); }
+  .compare tbody th { font-size: 14px; }
+}
