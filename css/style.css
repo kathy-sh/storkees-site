@@ -757,3 +757,5 @@ main { padding-bottom: 0; }
   .error-hint__bubble { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .error-tile--lock { animation: none; } }
+.error-art { width: 100%; max-width: 560px; height: auto; margin-bottom: -8px; }
+@media (max-width: 639px) { .error-art { align-self: center; } }
