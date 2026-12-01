@@ -685,3 +685,11 @@ main { padding-bottom: 0; }
 .tour-word { position: absolute; left: 0; top: 9.375%; width: 100%; height: auto; opacity: 0; z-index: 100000; }
 .tour-word.is-on { opacity: 1; }
 @media (max-width: 639px) { .tour-phone { left: 14.2%; top: 3%; width: 71.6%; transform: none; } }
+/* posouvaný seznam v ukázce: stojící pozadí, pás s kartami mezi hlavičkou a lištou */
+.tour-scene { height: 100%; }
+.tour-layer, .tour-head { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.tour-window { position: absolute; left: 0; right: 0; top: 9.5%; bottom: 0; overflow: hidden; }
+.tour-strip { display: block; width: 100%; height: auto; transform: translateY(0); }
+.tour-scene.go .tour-strip { transform: translateY(var(--by)); transition: transform var(--ms) cubic-bezier(.45, .05, .2, 1); }
+.tour-head { opacity: 0; transition: opacity .2s; }
+.tour-scene.go .tour-head { opacity: 1; }
