@@ -712,3 +712,4 @@ main { padding-bottom: 0; }
   .family-steps .num { width: 40px; height: 40px; font-size: 20px; }
   .family-steps h3 { font-size: 18px; }
 }
+.page-hero .section-head.m-left { margin-bottom: 0; }
