@@ -672,8 +672,16 @@ main { padding-bottom: 0; }
 .menu-btn:active svg { transform: scale(.9); }
 /* mobil: náhledy hádanek 76 px s mezerou 12, čtyři vyplní šířku */
 @media (max-width: 639px) { .puzzles { gap: 16px 12px; } .puzzle { width: 76px; } .puzzle img { width: 76px; height: 76px; } }
-/* úvod: přední telefon (domovská obrazovka) se jemně pohupuje, zadní stojí */
-.art .ph-home { --rot: -4deg; animation: ph-float 6s ease-in-out infinite; }
-@media (max-width: 639px) { .art .ph-home { --rot: 0deg; } }
-@keyframes ph-float { 0%, 100% { transform: translateY(0) rotate(var(--rot)); } 50% { transform: translateY(-10px) rotate(var(--rot)); } }
-@media (prefers-reduced-motion: reduce) { .art .ph-home { animation: none; } }
+/* úvod: přední telefon s ukázkou aplikace (js/app-tour.js, obrazovky z aplikace v img/ukazka/) */
+.art { container-type: inline-size; }
+.tour-phone { position: absolute; left: 2%; top: 6.4%; width: 57.7%; padding: 2cqw; border-radius: 8.5cqw; background: var(--ink-dark); box-shadow: 0 24px 48px rgba(89, 67, 50, .25); transform: rotate(-4deg); transform-origin: 23% 7.5%; }
+.tour-screen { position: relative; aspect-ratio: 540 / 1171; overflow: hidden; border-radius: 6.5cqw; background: var(--bg); }
+.tour-frame { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; transition: opacity .35s ease, transform .42s cubic-bezier(.2, .7, .2, 1); }
+.tour-frame.is-on { opacity: 1; }
+.tour-frame.slide-in { transform: translateX(100%); opacity: 1; }
+.tour-frame.slide-in.is-on { transform: none; }
+.tour-frame.no-anim { transition: none; }
+.tour-frame.tour-tall.scrolling { transform: translateY(-36%); transition: transform 3.4s ease-in-out; }
+.tour-word { position: absolute; left: 0; top: 9.375%; width: 100%; height: auto; opacity: 0; z-index: 100000; }
+.tour-word.is-on { opacity: 1; }
+@media (max-width: 639px) { .tour-phone { left: 14.2%; top: 3%; width: 71.6%; transform: none; } }
