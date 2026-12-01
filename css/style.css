@@ -601,7 +601,7 @@ button.puzzle.is-active img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b
 
   /* nadpisy sekcí vlevo, mezera k obsahu 16 */
   #jak-to-funguje .section-head, #pribehy .section-head, #cenik .section-head, #otazky .section-head { align-items: flex-start; text-align: left; margin: 0 0 16px; }
-  #pro-rodice h2 { font-size: 28px; }
+  #pro-rodice h2 { font-size: 32px; text-align: left; align-self: stretch; }
 
   /* důvěra: čtyři kartičky 2 × 2 */
   #duvera .trust { grid-template-columns: 1fr 1fr; gap: 16px; padding: 0; background: none; box-shadow: none; border-radius: 0; }
