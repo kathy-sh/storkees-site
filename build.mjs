@@ -52,6 +52,26 @@ ${footer}
     if (!(k in snippets)) throw new Error(`${file}: neznámý kousek ${m}`);
     return snippets[k];
   });
+  html = nbsp(html);
   writeFileSync(new URL(`./${file}`, import.meta.url), html);
   console.log('hotovo', file);
+}
+
+/**
+ * Pevné mezery podle české typografie, jen v textu (ne ve značkách, atributech
+ * ani skriptech): za jednopísmennými předložkami a spojkami, mezi číslem a
+ * slovem za ním (49 Kč, 10 minut), v tisících (1 390) a za „cca“.
+ */
+function nbsp(html) {
+  const NB = ' ';
+  const one = /(^|[\s(„ ])([ksvzouaiKSVZOUAI]) +/g;
+  return html.replace(/(<(script|style)[\s\S]*?<\/\2>)|(<[^>]*>)|([^<]+)/g, (m, block, _t, tag, text) => {
+    if (!text) return m;
+    return text
+      .replace(one, (_, a, w) => a + w + NB)
+      .replace(one, (_, a, w) => a + w + NB) // dvakrát kvůli „a v lese“
+      .replace(/\bcca +/g, 'cca' + NB)
+      .replace(/(\d) +(?=\d{3}(?!\d))/g, '$1' + NB)
+      .replace(/(\d) +(?=[A-Za-zÁ-ž%])/g, '$1' + NB);
+  });
 }
