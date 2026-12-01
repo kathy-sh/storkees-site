@@ -672,3 +672,8 @@ main { padding-bottom: 0; }
 .menu-btn:active svg { transform: scale(.9); }
 /* mobil: náhledy hádanek 76 px s mezerou 12, čtyři vyplní šířku */
 @media (max-width: 639px) { .puzzles { gap: 16px 12px; } .puzzle { width: 76px; } .puzzle img { width: 76px; height: 76px; } }
+/* úvod: přední telefon (domovská obrazovka) se jemně pohupuje, zadní stojí */
+.art .ph-home { --rot: -4deg; animation: ph-float 6s ease-in-out infinite; }
+@media (max-width: 639px) { .art .ph-home { --rot: 0deg; } }
+@keyframes ph-float { 0%, 100% { transform: translateY(0) rotate(var(--rot)); } 50% { transform: translateY(-10px) rotate(var(--rot)); } }
+@media (prefers-reduced-motion: reduce) { .art .ph-home { animation: none; } }
