@@ -730,3 +730,5 @@ main { padding-bottom: 0; }
   .price-tiles { grid-template-columns: repeat(3, 1fr); }
   .compare tbody th { font-size: 14px; }
 }
+/* O Storkees: úvod jen s textem, odstavec do 720 px */
+@media (max-width: 639px) { .about-cards { gap: 12px; } .about-cards .card { padding: 20px; } .quote p.h { font-size: 22px !important; } }
